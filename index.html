@@ -699,9 +699,9 @@ function particles(colors, n, seed) {
 
 const THUMBS = {};
 
-/* "My Game": crossed neon swords, battle shield and badge over a cyber-red / electric-blue mesh */
+/* "Titan Clash": crossed neon swords, battle shield and badge over a cyber-red / electric-blue mesh */
 THUMBS.game = () => `
-<svg class="thumb" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="My Game emblem: crossed neon swords over a battle shield" style="font-family:Manrope,sans-serif">
+<svg class="thumb" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Titan Clash emblem: crossed neon swords over a battle shield" style="font-family:Manrope,sans-serif">
   <defs>
     <radialGradient id="gmRed" cx="20%" cy="22%" r="62%"><stop offset="0" stop-color="#ff2b55" stop-opacity=".95"/><stop offset="1" stop-color="#ff2b55" stop-opacity="0"/></radialGradient>
     <radialGradient id="gmBlue" cx="84%" cy="82%" r="62%"><stop offset="0" stop-color="#2a7bff" stop-opacity=".95"/><stop offset="1" stop-color="#2a7bff" stop-opacity="0"/></radialGradient>
@@ -763,17 +763,17 @@ THUMBS.game = () => `
 
     <rect x="256" y="244" width="128" height="32" rx="16" fill="url(#gmBadge)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>
     <path d="M272 246.5 H368" stroke="rgba(255,255,255,.75)" stroke-width="1" stroke-linecap="round"/>
-    <text x="320" y="265" font-size="15" font-weight="800" letter-spacing="3" fill="#fff" text-anchor="middle">MY GAME</text>
+    <text x="320" y="265" font-size="15" font-weight="800" letter-spacing="3" fill="#fff" text-anchor="middle">TITAN CLASH</text>
   </g></g></g>
 </svg>`;
 
 /* "Clipforge": metallic film-strip play icon with scissors, waveform and a timeline over violet / orange glass */
 
 
-/* ---- Default projects (My Game + Clipforge always stay supported) ---- */
+/* ---- Default projects (Titan Clash + Clipforge) ---- */
 const PROJECTS = [
-  { id: 'game', name: 'My Game', url: 'https://saimbattle1.lovable.app', tags: ['Web Game', 'Interactive UI', 'Frontend'],
-    desc: 'An interactive browser game with a neon battle interface, built for fast, smooth play on any device.', ar: '16 / 9' },
+  { id: 'titan', name: 'Titan Clash 3D', url: 'titan-clash.html', tags: ['3D Web Game', 'Three.js', 'Mobile Arena'],
+    desc: 'A 3D arena fighter that runs right in the browser, with touch controls built for mobile play.', ar: '16 / 9' },
   { id: 'clipforge', name: 'Clipforge', url: 'https://clipforgeco.lovable.app', tags: ['Media Tool', 'Web App', 'Modern UI'],
     desc: 'A modern web tool that turns long videos into short, shareable clips, with a clean, fast interface.', ar: '1100 / 462' }
 ];
@@ -782,7 +782,7 @@ const PROJECTS = [
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const safeUrl = u => { try { const x = new URL(String(u).trim()); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : ''; } catch { return ''; } };
+const safeUrl = u => { try { const x = new URL(String(u).trim(), location.href); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : ''; } catch { return ''; } };
 const safeImg = d => (typeof d === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d)) ? d : '';
 const safeId = i => /^[A-Za-z0-9_-]{1,48}$/.test(String(i)) ? String(i) : '';
 const EMAIL_RE = /^[^\s@<>"'()]+@[^\s@<>"'()]+\.[^\s@<>"'()]{2,}$/;
@@ -870,7 +870,7 @@ function effectiveProjects(all) {
   return list.concat(custom);
 }
 function defaultThumbHTML(p) {
-  if (p.id === 'game') return THUMBS.game();
+  if (p.id === 'titan') return THUMBS.game();
   if (p.id === 'clipforge') return `<img src="${ASSETS.clipforgeBanner}" alt="" loading="lazy" decoding="async">`;
   return `<div class="ph-art"><i data-lucide="image"></i></div>`;
 }
